@@ -51,12 +51,12 @@ class AdminPanelProvider extends PanelProvider
                 ShareErrorsFromSession::class,
                 PreventRequestForgery::class,
                 AuthenticateSession::class,
+                SetSchoolContext::class,
                 SubstituteBindings::class,
                 DispatchServingFilamentEvent::class,
             ])
             ->authMiddleware([
                 Authenticate::class,
-                SetSchoolContext::class,
             ]);
 
         foreach (ModuleServiceProvider::enabledModules() as $module) {

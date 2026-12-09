@@ -15,6 +15,7 @@ class CoreSeeder extends Seeder
 {
     public const DEFAULT_ROLES = [
         'super_admin',
+        'admin',
         'school_admin',
         'teacher',
         'staff',

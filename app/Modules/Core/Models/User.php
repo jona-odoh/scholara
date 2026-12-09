@@ -2,6 +2,7 @@
 
 namespace App\Modules\Core\Models;
 
+use App\Modules\Admission\Models\Student;
 use App\Modules\Core\Concerns\BelongsToSchool;
 use App\Modules\Core\Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
@@ -65,6 +67,14 @@ class User extends Authenticatable implements FilamentUser
             return true;
         }
 
-        return $this->hasAnyRole(['super_admin', 'school_admin']);
+        return $this->hasAnyRole(['super_admin', 'admin', 'school_admin']);
+    }
+
+    /**
+     * @return HasMany<Student, $this>
+     */
+    public function children(): HasMany
+    {
+        return $this->hasMany(Student::class, 'parent_id');
     }
 }

@@ -13,7 +13,7 @@ return [
     */
     'modules' => [
         'Core' => env('SCHOLARA_MODULE_CORE', true),
-        'Admission' => env('SCHOLARA_MODULE_ADMISSION', false),
+        'Admission' => env('SCHOLARA_MODULE_ADMISSION', true),
         'Academics' => env('SCHOLARA_MODULE_ACADEMICS', false),
         'Exams' => env('SCHOLARA_MODULE_EXAMS', false),
         'Finance' => env('SCHOLARA_MODULE_FINANCE', false),

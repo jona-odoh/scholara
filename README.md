@@ -1,58 +1,51 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Scholara — School Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Scholara is a multi-tenant **School Management System** built on **Laravel 13 (PHP 8.4+)**, **Native HMVC Modular Monolith**, **Filament v4**, **Spatie Permission v6 (Teams = `school_id`)**, **PostgreSQL**, **Redis**, and **Pest v4**.
 
-## About Laravel
+## Architecture
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Modules live under `app/Modules/{Module}` and are controlled via `config/scholara.php` and booted automatically by `App\Providers\ModuleServiceProvider` (registered in `bootstrap/providers.php`).
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Enabled Modules
+- **Core** (`app/Modules/Core`): Multi-tenancy (`TenantContext`, `SchoolScope`, `BelongsToSchool`, `SetSchoolContext`), `School`, `User`, `AcademicYear`, `SchoolService`, `AcademicYearService`, `AuthService`, and Filament v4 Core resources.
+- **Admission** (`app/Modules/Admission`): Full student admission lifecycle, parent/student account provisioning, QR-coded PDF ID card generation, public application portal & API, and Filament v4 management resources.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Admission Module Documentation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Database Tables (all tenant-scoped with `school_id`)
+- `applications` — Student admission applications with lifecycle statuses (`pending`, `invited_for_test`, `offered`, `accepted`, `enrolled`, `rejected`), entrance scores, notes, and uploaded document metadata.
+- `students` — Enrolled student profiles with per-school unique `admission_no` (`SCH-{YEAR}-{RANDOM5}`), class/arm assignment, medical & emergency details, and generated ID card path.
+- `documents` — Polymorphic documents (`morphs('documentable')`) for `Application` and `Student`.
+- `parent_children` — Tenant-scoped pivot linking parent `User` accounts to `Student` records.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Services
+- `App\Modules\Admission\Services\AdmissionService`:
+  - `submitApplication(array $data, array $uploadedFiles = []): Application`
+  - `inviteForTest(Application $application): Application` / `bulkInviteForTest(...)`
+  - `makeOffer(Application $application, float $score, string $notes = ''): Application`
+  - `admit(Application $application): Student` (transactional: generates unique `admission_no`, creates/finds `parent` user, creates `student` user if age >= 13, creates `Student` + `parent_children` pivot, marks application `enrolled`, generates ID card PDF)
+  - `reject(Application $application, string $reason): Application`
+  - `withdraw(Student $student, string $reason): Student` (marks withdrawn, deactivates & soft-deletes student user login)
+  - `transfer(Student $student, string $newClass, ?string $arm = null): Student`
+  - `getStudentsByClass(string $classId)` / `searchStudents(string $query)`
+- `App\Modules\Admission\Services\IDCardService`:
+  - `generate(Student $student): string` — Generates front/back PDF ID card with embedded QR code (`admission_no` + `school_id`) saved to `storage/app/id-cards/{admission_no}.pdf`.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Public Routes & API
+- `GET /admissions/apply` — Public branded admission application form
+- `POST /admissions/apply` — Submit public application
+- `GET /admissions/status/{application}` — Check application status (verified by guardian phone + reference code)
+- `POST /api/v1/admissions/apply` — Public JSON API for mobile/website applications
 
-## Agentic Development
+### Filament v4 Admin URLs
+- Applications: `/admin/applications`
+- Students: `/admin/students`
+- Parents: `/admin/parents`
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+### Running Migrations, Seeders & Tests
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan migrate:fresh --seed
+php artisan test
 ```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

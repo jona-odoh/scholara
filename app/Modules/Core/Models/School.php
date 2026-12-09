@@ -2,6 +2,7 @@
 
 namespace App\Modules\Core\Models;
 
+use App\Modules\Admission\Models\Student;
 use App\Modules\Core\Database\Factories\SchoolFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -69,5 +70,13 @@ class School extends Model
     {
         return $this->hasOne(AcademicYear::class, 'school_id')
             ->where('is_current', true);
+    }
+
+    /**
+     * @return HasMany<Student, $this>
+     */
+    public function students(): HasMany
+    {
+        return $this->hasMany(Student::class, 'school_id');
     }
 }
