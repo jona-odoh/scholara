@@ -10,8 +10,12 @@ use App\Modules\Core\Database\Seeders\CoreSeeder;
 use App\Modules\ELearning\Database\Seeders\ELearningSeeder;
 use App\Modules\Exams\Database\Seeders\ExamsSeeder;
 use App\Modules\Finance\Database\Seeders\FinanceSeeder;
+use App\Modules\Hostel\Database\Seeders\HostelSeeder;
 use App\Modules\HR\Database\Seeders\HRSeeder;
+use App\Modules\Library\Database\Seeders\LibrarySeeder;
 use App\Modules\Portal\Database\Seeders\PortalSeeder;
+use App\Modules\Timetable\Database\Seeders\TimetableSeeder;
+use App\Modules\Transport\Database\Seeders\TransportSeeder;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -29,6 +33,10 @@ class DatabaseSeeder extends Seeder
             PortalSeeder::class,
             HRSeeder::class,
             ELearningSeeder::class,
+            TimetableSeeder::class,
+            LibrarySeeder::class,
+            TransportSeeder::class,
+            HostelSeeder::class,
         ]);
     }
 }

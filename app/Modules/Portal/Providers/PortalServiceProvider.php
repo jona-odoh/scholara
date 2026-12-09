@@ -10,6 +10,7 @@ use App\Modules\Portal\Livewire\ChildrenPage;
 use App\Modules\Portal\Livewire\DashboardPage;
 use App\Modules\Portal\Livewire\FeesPage;
 use App\Modules\Portal\Livewire\LessonsPage;
+use App\Modules\Portal\Livewire\LibraryPage;
 use App\Modules\Portal\Livewire\MessagesPage;
 use App\Modules\Portal\Livewire\ProfilePage;
 use App\Modules\Portal\Livewire\QuizzesPage;
@@ -40,6 +41,7 @@ class PortalServiceProvider extends ServiceProvider
         Livewire::component('portal.results', ResultsPage::class);
         Livewire::component('portal.timetable', TimetablePage::class);
         Livewire::component('portal.lessons', LessonsPage::class);
+        Livewire::component('portal.library', LibraryPage::class);
         Livewire::component('portal.assignments', AssignmentsPage::class);
         Livewire::component('portal.quizzes', QuizzesPage::class);
         Livewire::component('portal.take-quiz', TakeQuizPage::class);

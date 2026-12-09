@@ -9,6 +9,7 @@ use App\Modules\Portal\Livewire\ChildrenPage;
 use App\Modules\Portal\Livewire\DashboardPage;
 use App\Modules\Portal\Livewire\FeesPage;
 use App\Modules\Portal\Livewire\LessonsPage;
+use App\Modules\Portal\Livewire\LibraryPage;
 use App\Modules\Portal\Livewire\MessagesPage;
 use App\Modules\Portal\Livewire\ProfilePage;
 use App\Modules\Portal\Livewire\QuizzesPage;
@@ -36,6 +37,7 @@ Route::prefix('portal')->name('portal.')->group(function (): void {
         Route::get('/report-card/{reportCard}/download', [PortalActionController::class, 'downloadReportCard'])->name('report-card.download');
         Route::get('/timetable', TimetablePage::class)->name('timetable');
         Route::get('/lessons', LessonsPage::class)->name('lessons');
+        Route::get('/library', LibraryPage::class)->name('library');
         Route::get('/assignments', AssignmentsPage::class)->name('assignments');
         Route::get('/quizzes', QuizzesPage::class)->name('quizzes');
         Route::get('/quizzes/{quiz}/take', TakeQuizPage::class)->name('quizzes.take');

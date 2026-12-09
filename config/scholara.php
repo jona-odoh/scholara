@@ -22,6 +22,10 @@ return [
         'Portal' => env('SCHOLARA_MODULE_PORTAL', true),
         'HR' => env('SCHOLARA_MODULE_HR', true),
         'ELearning' => env('SCHOLARA_MODULE_ELEARNING', true),
+        'Timetable' => env('SCHOLARA_MODULE_TIMETABLE', true),
+        'Library' => env('SCHOLARA_MODULE_LIBRARY', true),
+        'Transport' => env('SCHOLARA_MODULE_TRANSPORT', true),
+        'Hostel' => env('SCHOLARA_MODULE_HOSTEL', true),
         'Operations' => env('SCHOLARA_MODULE_OPERATIONS', false),
     ],
 

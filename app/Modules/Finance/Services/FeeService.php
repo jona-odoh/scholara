@@ -458,6 +458,59 @@ class FeeService
             ->sum('amount_kobo');
     }
 
+    /**
+     * Create a transport fee invoice (pure integer kobo) for a student subscription.
+     */
+    public function createInvoiceForTransport(
+        int $studentId,
+        int $termId,
+        string $description,
+        int $feeKobo,
+        ?int $createdBy = null,
+    ): Invoice {
+        /** @var Student $student */
+        $student = Student::query()->withoutSchoolScope()->findOrFail($studentId);
+        $schoolId = (int) $student->school_id;
+
+        if ($feeKobo <= 0) {
+            throw ValidationException::withMessages([
+                'fee_kobo' => ['Transport fee must be greater than zero.'],
+            ]);
+        }
+
+        return DB::transaction(function () use ($student, $schoolId, $termId, $description, $feeKobo, $createdBy): Invoice {
+            $creatorId = $createdBy
+                ?? Auth::id()
+                ?? User::query()->forSchool($schoolId)->value('id')
+                ?? User::query()->withoutSchoolScope()->value('id');
+
+            $invoice = Invoice::query()->forSchool($schoolId)->create([
+                'school_id' => $schoolId,
+                'student_id' => $student->getKey(),
+                'term_id' => $termId,
+                'invoice_no' => $this->generateUniqueInvoiceNo($schoolId),
+                'total_kobo' => $feeKobo,
+                'discount_kobo' => 0,
+                'paid_kobo' => 0,
+                'balance_kobo' => $feeKobo,
+                'status' => 'unpaid',
+                'due_date' => now()->addDays(14)->toDateString(),
+                'notes' => $description,
+                'created_by' => $creatorId,
+            ]);
+
+            InvoiceItem::query()->forSchool($schoolId)->create([
+                'school_id' => $schoolId,
+                'invoice_id' => $invoice->getKey(),
+                'fee_structure_id' => null,
+                'name' => $description,
+                'amount_kobo' => $feeKobo,
+            ]);
+
+            return $invoice->load('items');
+        });
+    }
+
     protected function generateUniqueInvoiceNo(int $schoolId): string
     {
         $year = date('Y');
