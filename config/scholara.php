@@ -17,7 +17,7 @@ return [
         'Academics' => env('SCHOLARA_MODULE_ACADEMICS', true),
         'Exams' => env('SCHOLARA_MODULE_EXAMS', false),
         'Finance' => env('SCHOLARA_MODULE_FINANCE', false),
-        'Attendance' => env('SCHOLARA_MODULE_ATTENDANCE', false),
+        'Attendance' => env('SCHOLARA_MODULE_ATTENDANCE', true),
         'Communication' => env('SCHOLARA_MODULE_COMMUNICATION', false),
         'Operations' => env('SCHOLARA_MODULE_OPERATIONS', false),
     ],

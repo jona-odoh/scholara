@@ -10,6 +10,7 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - **Core** (`app/Modules/Core`): Multi-tenancy (`TenantContext`, `SchoolScope`, `BelongsToSchool`, `SetSchoolContext`), `School`, `User`, `AcademicYear`, `SchoolService`, `AcademicYearService`, `AuthService`, and Filament v4 Core resources.
 - **Admission** (`app/Modules/Admission`): Full student admission lifecycle, parent/student account provisioning, QR-coded PDF ID card generation, public application portal & API, and Filament v4 management resources.
 - **Academics** (`app/Modules/Academics`): Terms, classes & arms (`SchoolClass`), subjects, teacher-subject assignments, clash-validated timetables, lesson plans with HOD/Admin approval & 14-week syllabus coverage, and FK linking of students to `classes`.
+- **Attendance** (`app/Modules/Attendance`): Bulk & single student attendance, staff check-in/check-out, staff leave workflow, queued parent absence/lateness notifications (`NotifyParentJob` + `NotificationService` stub logging to `notifications_log`), chronic absentee reporting, and Sanctum-protected QR attendance scanning (`POST /api/v1/attendance/scan`).
 
 ---
 
@@ -49,6 +50,9 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - Subjects: `/admin/subjects`
 - Timetables: `/admin/timetables`
 - Lesson Plans: `/admin/lesson-plans`
+- Student Attendance: `/admin/attendances`
+- Staff Attendance: `/admin/staff-attendances`
+- Leaves: `/admin/leaves`
 
 ### Running Migrations, Seeders & Tests
 ```bash
