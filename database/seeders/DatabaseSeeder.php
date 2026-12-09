@@ -9,6 +9,7 @@ use App\Modules\Communication\Database\Seeders\CommunicationSeeder;
 use App\Modules\Core\Database\Seeders\CoreSeeder;
 use App\Modules\Exams\Database\Seeders\ExamsSeeder;
 use App\Modules\Finance\Database\Seeders\FinanceSeeder;
+use App\Modules\Portal\Database\Seeders\PortalSeeder;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -23,6 +24,7 @@ class DatabaseSeeder extends Seeder
             FinanceSeeder::class,
             ExamsSeeder::class,
             CommunicationSeeder::class,
+            PortalSeeder::class,
         ]);
     }
 }

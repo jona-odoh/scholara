@@ -14,6 +14,7 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - **Finance** (`app/Modules/Finance`): Integer-kobo fee structures, percentage/fixed discounts, non-destructive soft-deleted invoices & payments (no negative balances), Paystack HTTP integration with HMAC SHA-512 webhook (`POST /api/v1/finance/paystack/webhook`), DomPDF payment receipts, and expense tracking.
 - **Exams** (`app/Modules/Exams`): Assessments (CA1/CA2/Exam/Practical), immutable score audit trail (`score_audits`), grading & tie-aware ranking, publish-locking, DomPDF Report Cards with attendance & psychomotor ratings, admin-confirmed promotion, and public PIN-based Result Checker (`GET /results/check`).
 - **Communication** (`app/Modules/Communication`): Replaces Attendance's notification stub via `CommunicationInterface`, Termii HTTP SMS integration (mocked in testing), queued chunked `BulkSmsJob` (50/batch), threaded inbox messages, announcements, templates with placeholders, parent-teacher meetings, and Notification Bell API (`GET /api/v1/notifications`, `POST /api/v1/notifications/{id}/read`).
+- **Portal** (`app/Modules/Portal`): Mobile-first Livewire v3 + Blade Parent & Student Portal styled with the Scholara Design System (`#1A1B4B` Indigo, `#E9B44C` Gold, `#F8F7FF` Background, Sora/Inter). Strict parent/child & tenant isolation, child switcher, attendance tracker, Paystack fee payments, published results & PDF report card downloads, announcements, threaded teacher messaging, and student weekly timetable.
 
 ---
 
@@ -73,6 +74,13 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - Message Templates: `/admin/message-templates`
 - Meetings: `/admin/meetings`
 - Notification Bell API: `GET /api/v1/notifications`, `POST /api/v1/notifications/{id}/read`
+
+### Parent & Student Portal URLs & Demo Credentials
+- **Portal Login**: `/portal/login`
+- **Dashboard**: `/portal/dashboard`
+- **Pages**: `/portal/children`, `/portal/attendance`, `/portal/fees`, `/portal/results`, `/portal/timetable`, `/portal/assignments`, `/portal/announcements`, `/portal/messages`, `/portal/profile`
+- **Demo Parent**: `parent1@scholara.test` / `password`
+- **Demo Student**: `student1@scholara.test` / `password`
 
 ### Running Migrations, Seeders & Tests
 ```bash

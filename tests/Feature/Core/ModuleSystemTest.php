@@ -9,8 +9,8 @@ it('registers ModuleServiceProvider in bootstrap/providers.php without Laravel 1
         ->and(file_exists(app_path('Http/Kernel.php')))->toBeFalse();
 });
 
-it('enables Core, Admission, Academics, Exams, Finance, Attendance, and Communication modules by default in config/scholara.php', function (): void {
-    expect(ModuleServiceProvider::enabledModules())->toBe(['Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication'])
+it('enables Core, Admission, Academics, Exams, Finance, Attendance, Communication, and Portal modules by default in config/scholara.php', function (): void {
+    expect(ModuleServiceProvider::enabledModules())->toBe(['Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication', 'Portal'])
         ->and(ModuleServiceProvider::isModuleEnabled('Core'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Admission'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Academics'))->toBeTrue()
@@ -18,12 +18,13 @@ it('enables Core, Admission, Academics, Exams, Finance, Attendance, and Communic
         ->and(ModuleServiceProvider::isModuleEnabled('Finance'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Attendance'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Communication'))->toBeTrue()
+        ->and(ModuleServiceProvider::isModuleEnabled('Portal'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Operations'))->toBeFalse();
 });
 
 it('respects dynamic module toggling via config/scholara.php', function (): void {
     config()->set('scholara.modules.Operations', true);
 
-    expect(ModuleServiceProvider::enabledModules())->toBe(['Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication', 'Operations'])
+    expect(ModuleServiceProvider::enabledModules())->toBe(['Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication', 'Portal', 'Operations'])
         ->and(ModuleServiceProvider::isModuleEnabled('Operations'))->toBeTrue();
 });

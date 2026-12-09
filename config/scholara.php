@@ -19,6 +19,7 @@ return [
         'Finance' => env('SCHOLARA_MODULE_FINANCE', true),
         'Attendance' => env('SCHOLARA_MODULE_ATTENDANCE', true),
         'Communication' => env('SCHOLARA_MODULE_COMMUNICATION', true),
+        'Portal' => env('SCHOLARA_MODULE_PORTAL', true),
         'Operations' => env('SCHOLARA_MODULE_OPERATIONS', false),
     ],
 
