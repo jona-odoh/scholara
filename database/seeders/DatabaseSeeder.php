@@ -7,6 +7,7 @@ use App\Modules\Admission\Database\Seeders\AdmissionSeeder;
 use App\Modules\Attendance\Database\Seeders\AttendanceSeeder;
 use App\Modules\Communication\Database\Seeders\CommunicationSeeder;
 use App\Modules\Core\Database\Seeders\CoreSeeder;
+use App\Modules\ELearning\Database\Seeders\ELearningSeeder;
 use App\Modules\Exams\Database\Seeders\ExamsSeeder;
 use App\Modules\Finance\Database\Seeders\FinanceSeeder;
 use App\Modules\HR\Database\Seeders\HRSeeder;
@@ -27,6 +28,7 @@ class DatabaseSeeder extends Seeder
             CommunicationSeeder::class,
             PortalSeeder::class,
             HRSeeder::class,
+            ELearningSeeder::class,
         ]);
     }
 }

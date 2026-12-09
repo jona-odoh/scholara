@@ -16,6 +16,7 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - **Communication** (`app/Modules/Communication`): Replaces Attendance's notification stub via `CommunicationInterface`, Termii HTTP SMS integration (mocked in testing), queued chunked `BulkSmsJob` (50/batch), threaded inbox messages, announcements, templates with placeholders, parent-teacher meetings, and Notification Bell API (`GET /api/v1/notifications`, `POST /api/v1/notifications/{id}/read`).
 - **Portal** (`app/Modules/Portal`): Mobile-first Livewire v3 + Blade Parent & Student Portal styled with the Scholara Design System (`#1A1B4B` Indigo, `#E9B44C` Gold, `#F8F7FF` Background, Sora/Inter). Strict parent/child & tenant isolation, child switcher, attendance tracker, Paystack fee payments, published results & PDF report card downloads, announcements, threaded teacher messaging, and student weekly timetable.
 - **HR** (`app/Modules/HR`): Staff profiles (`STF-{YEAR}-{RANDOM4}`), integer-kobo monthly payroll engine (Housing/Transport/Medical allowances, Tax/Pension deductions), immutable `payroll_audits`, DomPDF payslips, staff appraisals & teacher performance analytics, recruitment job postings, and public per-school Careers page (`GET /{school_slug}/careers`).
+- **ELearning** (`app/Modules/ELearning`): Lessons (YouTube/PDF/Text/Link), assignments with late-submission detection & teacher grading, server-timed CBT quizzes with auto-grading & timeout auto-submission, formal `cbt_exams`, Filament v4 admin resources, and Livewire v3 Student Portal integration (`/portal/lessons`, `/portal/assignments`, `/portal/quizzes`).
 
 ---
 
@@ -90,6 +91,10 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - **Job Postings**: `/admin/job-postings`
 - **Job Applications**: `/admin/job-applications`
 - **Public Careers Page**: `/{school_slug}/careers` (e.g. `/scholara-demo-academy/careers`)
+
+### E-Learning & CBT URLs
+- **Filament Admin**: `/admin/lessons`, `/admin/assignments`, `/admin/submissions`, `/admin/quizzes`, `/admin/questions`
+- **Student/Parent Portal**: `/portal/lessons`, `/portal/assignments`, `/portal/quizzes`
 
 ### Running Migrations, Seeders & Tests
 ```bash

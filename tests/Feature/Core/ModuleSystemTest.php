@@ -9,8 +9,8 @@ it('registers ModuleServiceProvider in bootstrap/providers.php without Laravel 1
         ->and(file_exists(app_path('Http/Kernel.php')))->toBeFalse();
 });
 
-it('enables Core, Admission, Academics, Exams, Finance, Attendance, Communication, Portal, and HR modules by default in config/scholara.php', function (): void {
-    expect(ModuleServiceProvider::enabledModules())->toBe(['Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication', 'Portal', 'HR'])
+it('enables Core, Admission, Academics, Exams, Finance, Attendance, Communication, Portal, HR, and ELearning modules by default in config/scholara.php', function (): void {
+    expect(ModuleServiceProvider::enabledModules())->toBe(['Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication', 'Portal', 'HR', 'ELearning'])
         ->and(ModuleServiceProvider::isModuleEnabled('Core'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Admission'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Academics'))->toBeTrue()
@@ -20,12 +20,13 @@ it('enables Core, Admission, Academics, Exams, Finance, Attendance, Communicatio
         ->and(ModuleServiceProvider::isModuleEnabled('Communication'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Portal'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('HR'))->toBeTrue()
+        ->and(ModuleServiceProvider::isModuleEnabled('ELearning'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Operations'))->toBeFalse();
 });
 
 it('respects dynamic module toggling via config/scholara.php', function (): void {
     config()->set('scholara.modules.Operations', true);
 
-    expect(ModuleServiceProvider::enabledModules())->toBe(['Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication', 'Portal', 'HR', 'Operations'])
+    expect(ModuleServiceProvider::enabledModules())->toBe(['Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication', 'Portal', 'HR', 'ELearning', 'Operations'])
         ->and(ModuleServiceProvider::isModuleEnabled('Operations'))->toBeTrue();
 });

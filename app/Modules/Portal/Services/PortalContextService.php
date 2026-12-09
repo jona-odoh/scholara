@@ -11,6 +11,7 @@ use App\Modules\Communication\Models\Announcement;
 use App\Modules\Communication\Models\AppNotification;
 use App\Modules\Core\Models\User;
 use App\Modules\Core\Support\TenantContext;
+use App\Modules\ELearning\Models\Assignment;
 use App\Modules\Exams\Models\ReportCard;
 use App\Modules\Exams\Models\Result;
 use App\Modules\Exams\Services\ReportCardService;
@@ -192,6 +193,7 @@ class PortalContextService
                 'fee_balance_kobo' => 0,
                 'attendance_percentage' => 100.0,
                 'average_score' => null,
+                'assignments_due' => 0,
                 'unread_notifications' => $unreadNotificationsCount,
                 'announcements' => $announcements,
                 'today_timetable' => collect(),
@@ -229,11 +231,21 @@ class PortalContextService
                 ->values();
         }
 
+        $assignmentsDue = $student->class_id !== null
+            ? Assignment::query()
+                ->forSchool($schoolId)
+                ->where('class_id', $student->class_id)
+                ->where('is_published', true)
+                ->whereDoesntHave('submissions', fn ($q) => $q->where('student_id', $student->getKey()))
+                ->count()
+            : 0;
+
         return [
             'current_term' => $currentTerm,
             'fee_balance_kobo' => $feeBalanceKobo,
             'attendance_percentage' => $attendancePct,
             'average_score' => $averageScore,
+            'assignments_due' => $assignmentsDue,
             'unread_notifications' => $unreadNotificationsCount,
             'announcements' => $announcements,
             'today_timetable' => $todayTimetable,

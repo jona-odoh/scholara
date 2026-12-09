@@ -139,7 +139,9 @@
             <a href="{{ route('portal.attendance') }}" class="nav-link {{ request()->routeIs('portal.attendance') ? 'active' : '' }}">✅ Attendance</a>
             <a href="{{ route('portal.fees') }}" class="nav-link {{ request()->routeIs('portal.fees') ? 'active' : '' }}">💳 Fees</a>
             <a href="{{ route('portal.results') }}" class="nav-link {{ request()->routeIs('portal.results') ? 'active' : '' }}">📊 Results</a>
+            <a href="{{ route('portal.lessons') }}" class="nav-link {{ request()->routeIs('portal.lessons') ? 'active' : '' }}">📚 Lessons</a>
             <a href="{{ route('portal.assignments') }}" class="nav-link {{ request()->routeIs('portal.assignments') ? 'active' : '' }}">📝 Assignments</a>
+            <a href="{{ route('portal.quizzes') }}" class="nav-link {{ request()->routeIs('portal.quizzes*') ? 'active' : '' }}">🧪 CBT &amp; Quizzes</a>
             <a href="{{ route('portal.announcements') }}" class="nav-link {{ request()->routeIs('portal.announcements') ? 'active' : '' }}">📣 Announcements</a>
             <a href="{{ route('portal.messages') }}" class="nav-link {{ request()->routeIs('portal.messages') ? 'active' : '' }}">💬 Messages</a>
             <a href="{{ route('portal.profile') }}" class="nav-link {{ request()->routeIs('portal.profile') ? 'active' : '' }}">👤 Profile</a>

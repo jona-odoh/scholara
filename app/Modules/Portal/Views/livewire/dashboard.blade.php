@@ -27,8 +27,10 @@
         </div>
 
         <div class="kpi">
-            <div class="kpi-label">Next Assignment Due</div>
-            <div class="kpi-value" style="font-size: 1rem;">No assignments yet</div>
+            <div class="kpi-label">Assignments Due</div>
+            <div class="kpi-value">
+                <a href="{{ route('portal.assignments') }}">{{ $data['assignments_due'] ?? 0 }}</a>
+            </div>
         </div>
 
         <div class="kpi">

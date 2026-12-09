@@ -21,6 +21,7 @@ return [
         'Communication' => env('SCHOLARA_MODULE_COMMUNICATION', true),
         'Portal' => env('SCHOLARA_MODULE_PORTAL', true),
         'HR' => env('SCHOLARA_MODULE_HR', true),
+        'ELearning' => env('SCHOLARA_MODULE_ELEARNING', true),
         'Operations' => env('SCHOLARA_MODULE_OPERATIONS', false),
     ],
 
