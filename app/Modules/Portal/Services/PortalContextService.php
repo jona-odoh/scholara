@@ -200,6 +200,7 @@ class PortalContextService
                 'announcements' => $announcements,
                 'today_timetable' => collect(),
                 'ai_widget' => null,
+                'universal_widget' => null,
             ];
         }
 
@@ -259,6 +260,36 @@ class PortalContextService
             ];
         }
 
+        $schoolTypeService = app(\App\Modules\Universal\Services\SchoolTypeService::class);
+        $effectiveType = $schoolTypeService->resolveEffectiveType($student->school, $student->schoolClass);
+        $universalWidget = [
+            'school_type' => $effectiveType,
+            'terminology' => $schoolTypeService->getTerminology($effectiveType),
+        ];
+
+        if ($effectiveType === 'university') {
+            $uniService = app(\App\Modules\Universal\Services\UniversityService::class);
+            $universalWidget['gpa'] = $uniService->calculateGPA((int) $student->getKey(), 'first');
+            $universalWidget['cgpa'] = $uniService->calculateCGPA((int) $student->getKey());
+            $universalWidget['courses_count'] = \App\Modules\Universal\Models\UniversityEnrollment::query()
+                ->forSchool($schoolId)
+                ->where('student_id', $student->getKey())
+                ->where('status', '!=', 'dropped')
+                ->count();
+        } elseif ($effectiveType === 'montessori') {
+            $universalWidget['montessori'] = app(\App\Modules\Universal\Services\MontessoriService::class)
+                ->getChildProgress((int) $student->getKey());
+        } elseif ($effectiveType === 'vocational') {
+            $universalWidget['competency_rate'] = app(\App\Modules\Universal\Services\VocationalService::class)
+                ->getCompetencyRate($schoolId, (int) $student->getKey());
+        } elseif ($effectiveType === 'islamic') {
+            $universalWidget['quran'] = app(\App\Modules\Universal\Services\IslamicService::class)
+                ->getMemorizationProgress((int) $student->getKey());
+        } elseif ($effectiveType === 'special_needs') {
+            $universalWidget['iep'] = app(\App\Modules\Universal\Services\SpecialNeedsService::class)
+                ->getIEPProgress((int) $student->getKey());
+        }
+
         return [
             'current_term' => $currentTerm,
             'fee_balance_kobo' => $feeBalanceKobo,
@@ -269,6 +300,7 @@ class PortalContextService
             'announcements' => $announcements,
             'today_timetable' => $todayTimetable,
             'ai_widget' => $aiWidget,
+            'universal_widget' => $universalWidget,
         ];
     }
 

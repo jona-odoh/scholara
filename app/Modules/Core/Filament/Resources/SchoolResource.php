@@ -56,6 +56,20 @@ class SchoolResource extends Resource
                         TextInput::make('branch_code')
                             ->maxLength(32)
                             ->placeholder('e.g. LEK-01'),
+                        Select::make('school_type')
+                            ->options([
+                                'nursery' => 'Nursery',
+                                'primary' => 'Primary',
+                                'secondary' => 'Secondary',
+                                'university' => 'University',
+                                'vocational' => 'Vocational / Skills',
+                                'islamic' => 'Islamic / Madrasah',
+                                'montessori' => 'Montessori',
+                                'special_needs' => 'Special Needs (IEP)',
+                                'mixed' => 'Mixed School',
+                            ])
+                            ->default('secondary')
+                            ->required(),
                         Toggle::make('is_main_branch')
                             ->default(true),
                         TextInput::make('code')

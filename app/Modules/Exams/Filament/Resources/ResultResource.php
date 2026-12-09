@@ -25,6 +25,17 @@ class ResultResource extends Resource
 
     protected static ?int $navigationSort = 3;
 
+    public static function shouldRegisterNavigation(): bool
+    {
+        $schoolId = app(\App\Modules\Core\Support\TenantContext::class)->getSchoolId() ?? auth()->user()?->school_id;
+        if (! $schoolId) {
+            return true;
+        }
+        $school = \App\Modules\Core\Models\School::query()->find($schoolId);
+
+        return ($school?->school_type ?? 'secondary') !== 'montessori';
+    }
+
     public static function canCreate(): bool
     {
         return false;

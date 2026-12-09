@@ -18,6 +18,7 @@ use App\Modules\Library\Database\Seeders\LibrarySeeder;
 use App\Modules\Portal\Database\Seeders\PortalSeeder;
 use App\Modules\Timetable\Database\Seeders\TimetableSeeder;
 use App\Modules\Transport\Database\Seeders\TransportSeeder;
+use App\Modules\Universal\Database\Seeders\UniversalSeeder;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -41,6 +42,7 @@ class DatabaseSeeder extends Seeder
             HostelSeeder::class,
             AISeeder::class,
             BranchSeeder::class,
+            UniversalSeeder::class,
         ]);
     }
 }

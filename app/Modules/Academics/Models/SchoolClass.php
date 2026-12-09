@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'academic_year_id',
     'name',
     'arm',
+    'class_type',
     'capacity',
     'class_teacher_id',
     'room',

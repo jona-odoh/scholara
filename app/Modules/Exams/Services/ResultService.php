@@ -237,8 +237,16 @@ class ResultService
      */
     public function calculateResult(int $studentId, int $termId, int $classId): Collection
     {
-        $schoolClass = SchoolClass::query()->withoutSchoolScope()->findOrFail($classId);
+        $schoolClass = SchoolClass::query()->withoutSchoolScope()->with('school')->findOrFail($classId);
         $schoolId = (int) $schoolClass->school_id;
+
+        $effectiveType = app(\App\Modules\Universal\Services\SchoolTypeService::class)
+            ->resolveEffectiveType($schoolClass->school, $schoolClass);
+
+        // Montessori & Special Needs do not produce numeric A-F grade tables or comparative rankings
+        if (in_array($effectiveType, ['montessori', 'special_needs'], true)) {
+            return new Collection;
+        }
 
         $assessments = Assessment::query()
             ->forSchool($schoolId)
