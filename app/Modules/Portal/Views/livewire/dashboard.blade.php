@@ -39,6 +39,37 @@
         </div>
     </div>
 
+    @if(! empty($data['ai_widget']) && $child)
+        <div class="card" style="border-left: 4px solid #E9B44C;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                <span class="badge badge-info">AI Suggestion</span>
+                @if($isParent)
+                    <span class="badge {{ $data['ai_widget']['is_at_risk'] ? 'badge-warning' : 'badge-success' }}">
+                        Risk: {{ $data['ai_widget']['risk_level'] }}
+                    </span>
+                @endif
+            </div>
+            @if($isParent)
+                <h3 style="margin: 0.6rem 0 0.25rem; font-size: 1rem;">Insight for {{ $child->full_name }}</h3>
+                <p style="margin: 0; font-size: 0.9rem; color: #334155;">{{ $data['ai_widget']['remark'] }}</p>
+            @else
+                <h3 style="margin: 0.6rem 0 0.25rem; font-size: 1rem;">Recommended Focus</h3>
+                @if($data['ai_widget']['weakest_subject'])
+                    <p style="margin: 0; font-size: 0.9rem; color: #334155;">
+                        Your Weakest Subject: <strong>{{ $data['ai_widget']['weakest_subject'] }}</strong>
+                        @if($data['ai_widget']['suggested_lesson'])
+                            &mdash; Try Lesson: <a href="{{ route('portal.lessons') }}" style="color: #1A1B4B; font-weight: 700; text-decoration: underline;">{{ $data['ai_widget']['suggested_lesson']['title'] }}</a>
+                        @else
+                            &mdash; <a href="{{ route('portal.lessons') }}" style="color: #1A1B4B; font-weight: 700; text-decoration: underline;">Browse Revision Lessons</a>
+                        @endif
+                    </p>
+                @else
+                    <p style="margin: 0; font-size: 0.9rem; color: #334155;">{{ $data['ai_widget']['remark'] }}</p>
+                @endif
+            @endif
+        </div>
+    @endif
+
     @if(! $isParent)
         <div class="card">
             <h2 style="margin-top: 0; font-size: 1.1rem;">Today's Timetable ({{ now()->format('l') }})</h2>

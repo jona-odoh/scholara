@@ -6,6 +6,7 @@ use App\Modules\Academics\Models\Term;
 use App\Modules\Academics\Services\AcademicsService;
 use App\Modules\Admission\Models\ParentChild;
 use App\Modules\Admission\Models\Student;
+use App\Modules\AI\Services\AIService;
 use App\Modules\Attendance\Services\AttendanceService;
 use App\Modules\Communication\Models\Announcement;
 use App\Modules\Communication\Models\AppNotification;
@@ -37,6 +38,7 @@ class PortalContextService
         protected PaystackService $paystackService,
         protected ReportCardService $reportCardService,
         protected ReceiptService $receiptService,
+        protected AIService $aiService,
     ) {}
 
     public function isParent(User $user): bool
@@ -197,6 +199,7 @@ class PortalContextService
                 'unread_notifications' => $unreadNotificationsCount,
                 'announcements' => $announcements,
                 'today_timetable' => collect(),
+                'ai_widget' => null,
             ];
         }
 
@@ -240,6 +243,22 @@ class PortalContextService
                 ->count()
             : 0;
 
+        $aiWidget = null;
+        if ($currentTerm !== null) {
+            $remarkData = $this->aiService->generateTeacherRemark((int) $student->getKey(), (int) $currentTerm->getKey());
+            $intervention = $this->aiService->suggestIntervention((int) $student->getKey(), (int) $currentTerm->getKey());
+
+            $aiWidget = [
+                'remark' => $remarkData['remark'],
+                'risk_level' => $intervention['is_at_risk']
+                    ? ($intervention['risk_level'] === 'critical' ? 'Medium' : ucfirst($intervention['risk_level']))
+                    : 'Low',
+                'is_at_risk' => $intervention['is_at_risk'],
+                'weakest_subject' => $intervention['weakest_subject'],
+                'suggested_lesson' => $intervention['suggested_lesson'],
+            ];
+        }
+
         return [
             'current_term' => $currentTerm,
             'fee_balance_kobo' => $feeBalanceKobo,
@@ -249,6 +268,7 @@ class PortalContextService
             'unread_notifications' => $unreadNotificationsCount,
             'announcements' => $announcements,
             'today_timetable' => $todayTimetable,
+            'ai_widget' => $aiWidget,
         ];
     }
 

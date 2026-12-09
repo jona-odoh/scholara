@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Modules\Academics\Database\Seeders\AcademicsSeeder;
 use App\Modules\Admission\Database\Seeders\AdmissionSeeder;
+use App\Modules\AI\Database\Seeders\AISeeder;
 use App\Modules\Attendance\Database\Seeders\AttendanceSeeder;
 use App\Modules\Communication\Database\Seeders\CommunicationSeeder;
 use App\Modules\Core\Database\Seeders\CoreSeeder;
@@ -37,6 +38,7 @@ class DatabaseSeeder extends Seeder
             LibrarySeeder::class,
             TransportSeeder::class,
             HostelSeeder::class,
+            AISeeder::class,
         ]);
     }
 }

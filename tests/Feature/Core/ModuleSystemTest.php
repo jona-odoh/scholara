@@ -9,10 +9,10 @@ it('registers ModuleServiceProvider in bootstrap/providers.php without Laravel 1
         ->and(file_exists(app_path('Http/Kernel.php')))->toBeFalse();
 });
 
-it('enables Core, Admission, Academics, Exams, Finance, Attendance, Communication, Portal, HR, ELearning, Timetable, Library, Transport, and Hostel modules by default in config/scholara.php', function (): void {
+it('enables Core, Admission, Academics, Exams, Finance, Attendance, Communication, Portal, HR, ELearning, Timetable, Library, Transport, Hostel, and AI modules by default in config/scholara.php', function (): void {
     expect(ModuleServiceProvider::enabledModules())->toBe([
         'Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication', 'Portal', 'HR', 'ELearning',
-        'Timetable', 'Library', 'Transport', 'Hostel',
+        'Timetable', 'Library', 'Transport', 'Hostel', 'AI',
     ])
         ->and(ModuleServiceProvider::isModuleEnabled('Core'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Admission'))->toBeTrue()
@@ -28,6 +28,7 @@ it('enables Core, Admission, Academics, Exams, Finance, Attendance, Communicatio
         ->and(ModuleServiceProvider::isModuleEnabled('Library'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Transport'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Hostel'))->toBeTrue()
+        ->and(ModuleServiceProvider::isModuleEnabled('AI'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Operations'))->toBeFalse();
 });
 
@@ -36,7 +37,7 @@ it('respects dynamic module toggling via config/scholara.php', function (): void
 
     expect(ModuleServiceProvider::enabledModules())->toBe([
         'Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication', 'Portal', 'HR', 'ELearning',
-        'Timetable', 'Library', 'Transport', 'Hostel', 'Operations',
+        'Timetable', 'Library', 'Transport', 'Hostel', 'AI', 'Operations',
     ])
         ->and(ModuleServiceProvider::isModuleEnabled('Operations'))->toBeTrue();
 });
