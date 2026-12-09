@@ -12,6 +12,7 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - **Academics** (`app/Modules/Academics`): Terms, classes & arms (`SchoolClass`), subjects, teacher-subject assignments, clash-validated timetables, lesson plans with HOD/Admin approval & 14-week syllabus coverage, and FK linking of students to `classes`.
 - **Attendance** (`app/Modules/Attendance`): Bulk & single student attendance, staff check-in/check-out, staff leave workflow, queued parent absence/lateness notifications (`NotifyParentJob` + `NotificationService` stub logging to `notifications_log`), chronic absentee reporting, and Sanctum-protected QR attendance scanning (`POST /api/v1/attendance/scan`).
 - **Finance** (`app/Modules/Finance`): Integer-kobo fee structures, percentage/fixed discounts, non-destructive soft-deleted invoices & payments (no negative balances), Paystack HTTP integration with HMAC SHA-512 webhook (`POST /api/v1/finance/paystack/webhook`), DomPDF payment receipts, and expense tracking.
+- **Exams** (`app/Modules/Exams`): Assessments (CA1/CA2/Exam/Practical), immutable score audit trail (`score_audits`), grading & tie-aware ranking, publish-locking, DomPDF Report Cards with attendance & psychomotor ratings, admin-confirmed promotion, and public PIN-based Result Checker (`GET /results/check`).
 
 ---
 
@@ -59,6 +60,12 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - Payments: `/admin/payments`
 - Expenses: `/admin/expenses`
 - Discounts: `/admin/discounts`
+- Assessments: `/admin/assessments`
+- Score Entry (Custom Page): `/admin/score-entry`
+- Results: `/admin/results`
+- Report Cards: `/admin/report-cards`
+- Result Pins: `/admin/result-pins`
+- Public Result Checker: `/results/check`
 
 ### Running Migrations, Seeders & Tests
 ```bash
