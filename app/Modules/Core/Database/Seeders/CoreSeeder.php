@@ -19,6 +19,7 @@ class CoreSeeder extends Seeder
         'school_admin',
         'principal',
         'bursar',
+        'hr',
         'teacher',
         'staff',
         'student',

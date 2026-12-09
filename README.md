@@ -15,6 +15,7 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - **Exams** (`app/Modules/Exams`): Assessments (CA1/CA2/Exam/Practical), immutable score audit trail (`score_audits`), grading & tie-aware ranking, publish-locking, DomPDF Report Cards with attendance & psychomotor ratings, admin-confirmed promotion, and public PIN-based Result Checker (`GET /results/check`).
 - **Communication** (`app/Modules/Communication`): Replaces Attendance's notification stub via `CommunicationInterface`, Termii HTTP SMS integration (mocked in testing), queued chunked `BulkSmsJob` (50/batch), threaded inbox messages, announcements, templates with placeholders, parent-teacher meetings, and Notification Bell API (`GET /api/v1/notifications`, `POST /api/v1/notifications/{id}/read`).
 - **Portal** (`app/Modules/Portal`): Mobile-first Livewire v3 + Blade Parent & Student Portal styled with the Scholara Design System (`#1A1B4B` Indigo, `#E9B44C` Gold, `#F8F7FF` Background, Sora/Inter). Strict parent/child & tenant isolation, child switcher, attendance tracker, Paystack fee payments, published results & PDF report card downloads, announcements, threaded teacher messaging, and student weekly timetable.
+- **HR** (`app/Modules/HR`): Staff profiles (`STF-{YEAR}-{RANDOM4}`), integer-kobo monthly payroll engine (Housing/Transport/Medical allowances, Tax/Pension deductions), immutable `payroll_audits`, DomPDF payslips, staff appraisals & teacher performance analytics, recruitment job postings, and public per-school Careers page (`GET /{school_slug}/careers`).
 
 ---
 
@@ -81,6 +82,14 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - **Pages**: `/portal/children`, `/portal/attendance`, `/portal/fees`, `/portal/results`, `/portal/timetable`, `/portal/assignments`, `/portal/announcements`, `/portal/messages`, `/portal/profile`
 - **Demo Parent**: `parent1@scholara.test` / `password`
 - **Demo Student**: `student1@scholara.test` / `password`
+
+### HR & Payroll URLs
+- **Staff Profiles**: `/admin/staff-profiles`
+- **Payrolls**: `/admin/payrolls`
+- **Appraisals**: `/admin/appraisals`
+- **Job Postings**: `/admin/job-postings`
+- **Job Applications**: `/admin/job-applications`
+- **Public Careers Page**: `/{school_slug}/careers` (e.g. `/scholara-demo-academy/careers`)
 
 ### Running Migrations, Seeders & Tests
 ```bash
