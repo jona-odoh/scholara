@@ -7,6 +7,7 @@ use App\Modules\Admission\Database\Seeders\AdmissionSeeder;
 use App\Modules\AI\Database\Seeders\AISeeder;
 use App\Modules\Attendance\Database\Seeders\AttendanceSeeder;
 use App\Modules\Communication\Database\Seeders\CommunicationSeeder;
+use App\Modules\Core\Database\Seeders\BranchSeeder;
 use App\Modules\Core\Database\Seeders\CoreSeeder;
 use App\Modules\ELearning\Database\Seeders\ELearningSeeder;
 use App\Modules\Exams\Database\Seeders\ExamsSeeder;
@@ -39,6 +40,7 @@ class DatabaseSeeder extends Seeder
             TransportSeeder::class,
             HostelSeeder::class,
             AISeeder::class,
+            BranchSeeder::class,
         ]);
     }
 }

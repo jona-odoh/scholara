@@ -48,4 +48,20 @@ class NotificationController extends Controller
             'data' => $notification,
         ]);
     }
+
+    public function unreadCount(Request $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        $unreadCount = AppNotification::query()
+            ->forSchool((int) $user->school_id)
+            ->where('user_id', $user->getKey())
+            ->where('is_read', false)
+            ->count();
+
+        return response()->json([
+            'unread_count' => $unreadCount,
+        ]);
+    }
 }

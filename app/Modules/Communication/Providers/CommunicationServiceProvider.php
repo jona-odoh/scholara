@@ -28,6 +28,7 @@ class CommunicationServiceProvider extends ServiceProvider
             ->name('api.v1.notifications.')
             ->group(function (): void {
                 Route::get('/', [NotificationController::class, 'index'])->name('index');
+                Route::get('/unread-count', [NotificationController::class, 'unreadCount'])->name('unread-count');
                 Route::post('/{id}/read', [NotificationController::class, 'markAsRead'])->name('read');
             });
     }

@@ -27,6 +27,7 @@ return [
         'Transport' => env('SCHOLARA_MODULE_TRANSPORT', true),
         'Hostel' => env('SCHOLARA_MODULE_HOSTEL', true),
         'AI' => env('SCHOLARA_MODULE_AI', true),
+        'API' => env('SCHOLARA_MODULE_API', true),
         'Operations' => env('SCHOLARA_MODULE_OPERATIONS', false),
     ],
 

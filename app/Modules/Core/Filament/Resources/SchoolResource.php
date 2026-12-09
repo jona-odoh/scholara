@@ -9,6 +9,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -18,6 +19,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use UnitEnum;
@@ -41,6 +43,21 @@ class SchoolResource extends Resource
                         TextInput::make('name')
                             ->required()
                             ->maxLength(255),
+                        Select::make('school_group_id')
+                            ->label('School Group')
+                            ->relationship('group', 'name')
+                            ->searchable()
+                            ->preload(),
+                        Select::make('parent_school_id')
+                            ->label('Parent Branch')
+                            ->relationship('parent', 'name')
+                            ->searchable()
+                            ->preload(),
+                        TextInput::make('branch_code')
+                            ->maxLength(32)
+                            ->placeholder('e.g. LEK-01'),
+                        Toggle::make('is_main_branch')
+                            ->default(true),
                         TextInput::make('code')
                             ->maxLength(32)
                             ->unique(ignoreRecord: true)
@@ -87,6 +104,15 @@ class SchoolResource extends Resource
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('group.name')
+                    ->label('Group')
+                    ->placeholder('—')
+                    ->sortable(),
+                TextColumn::make('branch_code')
+                    ->label('Branch Code')
+                    ->badge()
+                    ->color('info')
+                    ->placeholder('—'),
                 TextColumn::make('email')
                     ->searchable()
                     ->toggleable(),
@@ -104,6 +130,9 @@ class SchoolResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
+                SelectFilter::make('school_group_id')
+                    ->label('School Group')
+                    ->relationship('group', 'name'),
                 TernaryFilter::make('is_active')
                     ->label('Active Status'),
             ])
