@@ -6,6 +6,7 @@ use App\Modules\Academics\Database\Seeders\AcademicsSeeder;
 use App\Modules\Admission\Database\Seeders\AdmissionSeeder;
 use App\Modules\Attendance\Database\Seeders\AttendanceSeeder;
 use App\Modules\Core\Database\Seeders\CoreSeeder;
+use App\Modules\Finance\Database\Seeders\FinanceSeeder;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -17,6 +18,7 @@ class DatabaseSeeder extends Seeder
             AcademicsSeeder::class,
             AdmissionSeeder::class,
             AttendanceSeeder::class,
+            FinanceSeeder::class,
         ]);
     }
 }
