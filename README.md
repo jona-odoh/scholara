@@ -13,6 +13,7 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - **Attendance** (`app/Modules/Attendance`): Bulk & single student attendance, staff check-in/check-out, staff leave workflow, queued parent absence/lateness notifications (`NotifyParentJob` + `NotificationService` stub logging to `notifications_log`), chronic absentee reporting, and Sanctum-protected QR attendance scanning (`POST /api/v1/attendance/scan`).
 - **Finance** (`app/Modules/Finance`): Integer-kobo fee structures, percentage/fixed discounts, non-destructive soft-deleted invoices & payments (no negative balances), Paystack HTTP integration with HMAC SHA-512 webhook (`POST /api/v1/finance/paystack/webhook`), DomPDF payment receipts, and expense tracking.
 - **Exams** (`app/Modules/Exams`): Assessments (CA1/CA2/Exam/Practical), immutable score audit trail (`score_audits`), grading & tie-aware ranking, publish-locking, DomPDF Report Cards with attendance & psychomotor ratings, admin-confirmed promotion, and public PIN-based Result Checker (`GET /results/check`).
+- **Communication** (`app/Modules/Communication`): Replaces Attendance's notification stub via `CommunicationInterface`, Termii HTTP SMS integration (mocked in testing), queued chunked `BulkSmsJob` (50/batch), threaded inbox messages, announcements, templates with placeholders, parent-teacher meetings, and Notification Bell API (`GET /api/v1/notifications`, `POST /api/v1/notifications/{id}/read`).
 
 ---
 
@@ -66,6 +67,12 @@ Modules live under `app/Modules/{Module}` and are controlled via `config/scholar
 - Report Cards: `/admin/report-cards`
 - Result Pins: `/admin/result-pins`
 - Public Result Checker: `/results/check`
+- Inbox (Messages): `/admin/messages`
+- Announcements: `/admin/announcements`
+- SMS & Message Logs: `/admin/sms-logs`
+- Message Templates: `/admin/message-templates`
+- Meetings: `/admin/meetings`
+- Notification Bell API: `GET /api/v1/notifications`, `POST /api/v1/notifications/{id}/read`
 
 ### Running Migrations, Seeders & Tests
 ```bash

@@ -41,4 +41,10 @@ return [
         'base_url' => env('PAYSTACK_BASE_URL', 'https://api.paystack.co'),
     ],
 
+    'termii' => [
+        'api_key' => env('TERMII_API_KEY', 'termii_test_api_key'),
+        'sender_id' => env('TERMII_SENDER_ID', 'Scholara'),
+        'base_url' => env('TERMII_BASE_URL', 'https://api.ng.termii.com/api'),
+    ],
+
 ];
