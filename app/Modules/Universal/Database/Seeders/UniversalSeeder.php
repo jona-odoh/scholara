@@ -163,5 +163,7 @@ class UniversalSeeder extends Seeder
                 }
             }
         }
+
+        $tenantContext->setSchoolId(null);
     }
 }

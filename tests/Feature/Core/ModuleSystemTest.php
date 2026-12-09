@@ -9,10 +9,10 @@ it('registers ModuleServiceProvider in bootstrap/providers.php without Laravel 1
         ->and(file_exists(app_path('Http/Kernel.php')))->toBeFalse();
 });
 
-it('enables Core, Admission, Academics, Exams, Finance, Attendance, Communication, Portal, HR, ELearning, Timetable, Library, Transport, Hostel, AI, API, and Universal modules by default in config/scholara.php', function (): void {
+it('enables Core, Admission, Academics, Exams, Finance, Attendance, Communication, Portal, HR, ELearning, Timetable, Library, Transport, Hostel, AI, API, Universal, and SaaS modules by default in config/scholara.php', function (): void {
     expect(ModuleServiceProvider::enabledModules())->toBe([
         'Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication', 'Portal', 'HR', 'ELearning',
-        'Timetable', 'Library', 'Transport', 'Hostel', 'AI', 'API', 'Universal',
+        'Timetable', 'Library', 'Transport', 'Hostel', 'AI', 'API', 'Universal', 'SaaS',
     ])
         ->and(ModuleServiceProvider::isModuleEnabled('Core'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Admission'))->toBeTrue()
@@ -31,6 +31,7 @@ it('enables Core, Admission, Academics, Exams, Finance, Attendance, Communicatio
         ->and(ModuleServiceProvider::isModuleEnabled('AI'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('API'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Universal'))->toBeTrue()
+        ->and(ModuleServiceProvider::isModuleEnabled('SaaS'))->toBeTrue()
         ->and(ModuleServiceProvider::isModuleEnabled('Operations'))->toBeFalse();
 });
 
@@ -39,7 +40,7 @@ it('respects dynamic module toggling via config/scholara.php', function (): void
 
     expect(ModuleServiceProvider::enabledModules())->toBe([
         'Core', 'Admission', 'Academics', 'Exams', 'Finance', 'Attendance', 'Communication', 'Portal', 'HR', 'ELearning',
-        'Timetable', 'Library', 'Transport', 'Hostel', 'AI', 'API', 'Universal', 'Operations',
+        'Timetable', 'Library', 'Transport', 'Hostel', 'AI', 'API', 'Universal', 'SaaS', 'Operations',
     ])
         ->and(ModuleServiceProvider::isModuleEnabled('Operations'))->toBeTrue();
 });

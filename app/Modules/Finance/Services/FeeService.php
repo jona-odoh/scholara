@@ -158,6 +158,20 @@ class FeeService
                 }
             }
 
+            // Also apply student-level FeeDiscounts / Waivers (Step 16 Part G)
+            $feeDiscounts = \App\Modules\SaaS\Models\FeeDiscount::query()
+                ->forSchool($schoolId)
+                ->where('student_id', $student->getKey())
+                ->get();
+
+            foreach ($feeDiscounts as $fd) {
+                if ($fd->percentage !== null && $fd->percentage > 0) {
+                    $discountKobo += intdiv($totalKobo * (int) $fd->percentage, 100);
+                } elseif ($fd->amount_kobo !== null && $fd->amount_kobo > 0) {
+                    $discountKobo += min($totalKobo, (int) $fd->amount_kobo);
+                }
+            }
+
             // Never allow discount to exceed total (no negative balance)
             $discountKobo = min($totalKobo, $discountKobo);
             $balanceKobo = max(0, $totalKobo - $discountKobo);

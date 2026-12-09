@@ -99,7 +99,6 @@ class MobileApiService
             user: $user,
             subject: 'Scholara Password Reset Request',
             body: 'We received a password reset request for your Scholara Mobile account. Please contact your school administrator or use the portal reset link.',
-            schoolId: (int) $user->school_id,
         );
     }
 

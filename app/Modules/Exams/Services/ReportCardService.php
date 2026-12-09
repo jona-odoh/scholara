@@ -82,13 +82,10 @@ class ReportCardService
             ->orderBy('subject_id')
             ->get();
 
-        $directory = storage_path('app/report-cards');
-        File::ensureDirectoryExists($directory);
-
+        $storageService = app(\App\Modules\SaaS\Services\SchoolStorageService::class);
         $safeAdmissionNo = preg_replace('/[^A-Za-z0-9\-_]/', '_', (string) $reportCard->student->admission_no) ?: (string) $reportCard->student_id;
         $safeTerm = Str::slug((string) $reportCard->term->name) ?: (string) $reportCard->term_id;
         $filename = "{$safeAdmissionNo}-{$safeTerm}.pdf";
-        $fullPath = $directory.DIRECTORY_SEPARATOR.$filename;
 
         $pdf = Pdf::loadView('exams::report-card', [
             'reportCard' => $reportCard,
@@ -101,10 +98,11 @@ class ReportCardService
             'photoDataUri' => $this->toImageDataUri($reportCard->student?->photo_path),
         ])->setPaper('a4', 'portrait');
 
-        File::put($fullPath, $pdf->output());
+        $relativePath = $storageService->storeFile((int) $reportCard->school_id, 'report-cards', $pdf->output(), $filename);
+        $fullPath = storage_path('app'.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $relativePath));
 
         $reportCard->forceFill([
-            'pdf_path' => "report-cards/{$filename}",
+            'pdf_path' => $relativePath,
         ])->save();
 
         return $fullPath;

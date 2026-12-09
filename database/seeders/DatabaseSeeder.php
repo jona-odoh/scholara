@@ -16,6 +16,11 @@ use App\Modules\Hostel\Database\Seeders\HostelSeeder;
 use App\Modules\HR\Database\Seeders\HRSeeder;
 use App\Modules\Library\Database\Seeders\LibrarySeeder;
 use App\Modules\Portal\Database\Seeders\PortalSeeder;
+use App\Modules\SaaS\Database\Seeders\FrontOfficeSeeder;
+use App\Modules\SaaS\Database\Seeders\IDCardSeeder;
+use App\Modules\SaaS\Database\Seeders\OnboardingSeeder;
+use App\Modules\SaaS\Database\Seeders\SaaSSeeder;
+use App\Modules\SaaS\Database\Seeders\ScratchCardSeeder;
 use App\Modules\Timetable\Database\Seeders\TimetableSeeder;
 use App\Modules\Transport\Database\Seeders\TransportSeeder;
 use App\Modules\Universal\Database\Seeders\UniversalSeeder;
@@ -43,6 +48,11 @@ class DatabaseSeeder extends Seeder
             AISeeder::class,
             BranchSeeder::class,
             UniversalSeeder::class,
+            OnboardingSeeder::class,
+            SaaSSeeder::class,
+            FrontOfficeSeeder::class,
+            ScratchCardSeeder::class,
+            IDCardSeeder::class,
         ]);
     }
 }

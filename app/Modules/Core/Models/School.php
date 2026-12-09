@@ -27,6 +27,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'school_type',
     'grading_config',
     'academic_structure',
+    'locale',
+    'branding',
     'email',
     'phone',
     'address',
@@ -53,6 +55,7 @@ class School extends Model
             'settings' => 'array',
             'grading_config' => 'array',
             'academic_structure' => 'array',
+            'branding' => 'array',
             'is_active' => 'boolean',
             'is_main_branch' => 'boolean',
         ];

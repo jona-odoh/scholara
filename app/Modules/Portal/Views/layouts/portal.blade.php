@@ -13,9 +13,14 @@
             ->limit(5)
             ->get()
         : collect();
+    $portalSchool = $portalUser?->school;
+    $portalLocale = $portalSchool?->locale ?? 'en';
+    $isRtl = $portalLocale === 'ar';
+    $primaryColor = $portalSchool?->branding['primary_color'] ?? '#1A1B4B';
+    $secondaryColor = $portalSchool?->branding['secondary_color'] ?? '#E9B44C';
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ $portalLocale }}" dir="{{ $isRtl ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
     @livewireStyles
     <style>
-        :root { --indigo: #1A1B4B; --gold: #E9B44C; --bg: #F8F7FF; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+        :root { --indigo: {{ $primaryColor }}; --gold: {{ $secondaryColor }}; --bg: #F8F7FF; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
         * { box-sizing: border-box; }
         body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 4.5rem; }
         h1, h2, h3 { font-family: 'Sora', sans-serif; color: var(--indigo); }

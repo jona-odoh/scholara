@@ -29,6 +29,7 @@ return [
         'AI' => env('SCHOLARA_MODULE_AI', true),
         'API' => env('SCHOLARA_MODULE_API', true),
         'Universal' => env('SCHOLARA_MODULE_UNIVERSAL', true),
+        'SaaS' => env('SCHOLARA_MODULE_SAAS', true),
         'Operations' => env('SCHOLARA_MODULE_OPERATIONS', false),
     ],
 
