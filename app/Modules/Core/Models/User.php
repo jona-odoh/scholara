@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Modules\Core\Models;
+
+use App\Modules\Core\Concerns\BelongsToSchool;
+use App\Modules\Core\Database\Factories\UserFactory;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\Table;
+use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Spatie\Permission\Traits\HasRoles;
+
+#[Table('users')]
+#[UseFactory(UserFactory::class)]
+#[Fillable([
+    'school_id',
+    'name',
+    'email',
+    'phone',
+    'password',
+    'is_active',
+    'is_super_admin',
+])]
+#[Hidden([
+    'password',
+    'remember_token',
+])]
+class User extends Authenticatable implements FilamentUser
+{
+    use BelongsToSchool;
+
+    /** @use HasFactory<UserFactory> */
+    use HasFactory;
+
+    use HasRoles;
+    use Notifiable;
+
+    protected string $guard_name = 'web';
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+            'is_active' => 'boolean',
+            'is_super_admin' => 'boolean',
+        ];
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        if (! $this->is_active) {
+            return false;
+        }
+
+        if ($this->is_super_admin) {
+            return true;
+        }
+
+        return $this->hasAnyRole(['super_admin', 'school_admin']);
+    }
+}
