@@ -129,11 +129,12 @@ it('handles invite, offer, reject, transfer, withdraw, and search workflows via 
 
     $student = $service->admit($app1->fresh());
     $service->transfer($student, 'SS2', 'A');
-    expect($student->fresh()->class_id)->toBe('SS2')
-        ->and($student->fresh()->arm)->toBe('A');
+    $student->refresh();
+    expect($student->schoolClass?->name)->toBe('SS2')
+        ->and($student->arm)->toBe('A');
 
     app(TenantContext::class)->runFor($school->id, function () use ($service, $student): void {
-        expect($service->getStudentsByClass('SS2')->pluck('id'))->toContain($student->id)
+        expect($service->getStudentsByClass((string) $student->class_id)->pluck('id'))->toContain($student->id)
             ->and($service->searchStudents($student->admission_no)->pluck('id'))->toContain($student->id);
     });
 

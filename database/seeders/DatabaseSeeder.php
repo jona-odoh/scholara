@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Modules\Academics\Database\Seeders\AcademicsSeeder;
 use App\Modules\Admission\Database\Seeders\AdmissionSeeder;
 use App\Modules\Core\Database\Seeders\CoreSeeder;
 use Illuminate\Database\Seeder;
@@ -12,6 +13,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             CoreSeeder::class,
+            AcademicsSeeder::class,
             AdmissionSeeder::class,
         ]);
     }

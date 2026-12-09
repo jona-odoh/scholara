@@ -2,6 +2,7 @@
 
 namespace App\Modules\Admission\Models;
 
+use App\Modules\Academics\Models\SchoolClass;
 use App\Modules\Admission\Database\Factories\StudentFactory;
 use App\Modules\Core\Concerns\BelongsToSchool;
 use App\Modules\Core\Models\User;
@@ -29,6 +30,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'gender',
     'dob',
     'class_id',
+    'class_name_backup',
     'arm',
     'admission_date',
     'status',
@@ -72,6 +74,45 @@ class Student extends Model
         return Attribute::get(fn (): string => trim(
             implode(' ', array_filter([$this->first_name, $this->middle_name, $this->last_name]))
         ));
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (Student $student): void {
+            $rawClassId = $student->getAttribute('class_id');
+
+            if (is_string($rawClassId) && $rawClassId !== '' && ! is_numeric($rawClassId) && $student->school_id !== null) {
+                $student->setAttribute('class_name_backup', $rawClassId);
+
+                $arm = $student->getAttribute('arm') ?: 'None';
+                $schoolClass = SchoolClass::query()
+                    ->forSchool((int) $student->school_id)
+                    ->where('name', $rawClassId)
+                    ->first();
+
+                if ($schoolClass === null) {
+                    $schoolClass = SchoolClass::query()
+                        ->forSchool((int) $student->school_id)
+                        ->create([
+                            'school_id' => (int) $student->school_id,
+                            'name' => $rawClassId,
+                            'arm' => $arm,
+                            'capacity' => 30,
+                            'status' => 'active',
+                        ]);
+                }
+
+                $student->setAttribute('class_id', $schoolClass->getKey());
+            }
+        });
+    }
+
+    /**
+     * @return BelongsTo<SchoolClass, $this>
+     */
+    public function schoolClass(): BelongsTo
+    {
+        return $this->belongsTo(SchoolClass::class, 'class_id');
     }
 
     /**
