@@ -30,6 +30,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
     'gender',
     'dob',
     'class_id',
+    'section_id',
     'class_name_backup',
     'arm',
     'admission_date',
@@ -113,6 +114,11 @@ class Student extends Model
     public function schoolClass(): BelongsTo
     {
         return $this->belongsTo(SchoolClass::class, 'class_id');
+    }
+
+    public function section(): BelongsTo
+    {
+        return $this->belongsTo(\App\Modules\Parity\Models\Section::class, 'section_id');
     }
 
     /**

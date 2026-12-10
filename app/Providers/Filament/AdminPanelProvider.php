@@ -34,6 +34,36 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::Indigo,
             ])
+            ->navigationGroups([
+                'Main',
+                'Administration',
+                'Core',
+                'Academics',
+                'Students',
+                'Admission',
+                'Attendance',
+                'Timetable',
+                'E-Learning',
+                'Exams',
+                'Finance',
+                'HR & Payroll',
+                'Campus',
+                'Library',
+                'Transport',
+                'Hostel',
+                'Front Office',
+                'Communication',
+                'Operations',
+                'Reports',
+                'AI & Analytics',
+                'University',
+                'Vocational',
+                'Islamic',
+                'Montessori',
+                'Special Needs',
+                'SaaS Platform',
+                'My Account',
+            ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([

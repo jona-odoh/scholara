@@ -27,6 +27,8 @@ use Spatie\Permission\Traits\HasRoles;
     'phone',
     'password',
     'is_active',
+    'two_factor_enabled',
+    'google_id',
     'is_super_admin',
 ])]
 #[Hidden([
@@ -55,6 +57,7 @@ class User extends Authenticatable implements FilamentUser
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
+            'two_factor_enabled' => 'boolean',
             'is_super_admin' => 'boolean',
         ];
     }

@@ -30,6 +30,7 @@ return [
         'API' => env('SCHOLARA_MODULE_API', true),
         'Universal' => env('SCHOLARA_MODULE_UNIVERSAL', true),
         'SaaS' => env('SCHOLARA_MODULE_SAAS', true),
+        'Parity' => env('SCHOLARA_MODULE_PARITY', true),
         'Operations' => env('SCHOLARA_MODULE_OPERATIONS', false),
     ],
 

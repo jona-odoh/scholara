@@ -15,6 +15,7 @@ use App\Modules\Finance\Database\Seeders\FinanceSeeder;
 use App\Modules\Hostel\Database\Seeders\HostelSeeder;
 use App\Modules\HR\Database\Seeders\HRSeeder;
 use App\Modules\Library\Database\Seeders\LibrarySeeder;
+use App\Modules\Parity\Database\Seeders\ParitySeeder;
 use App\Modules\Portal\Database\Seeders\PortalSeeder;
 use App\Modules\SaaS\Database\Seeders\FrontOfficeSeeder;
 use App\Modules\SaaS\Database\Seeders\IDCardSeeder;
@@ -53,6 +54,7 @@ class DatabaseSeeder extends Seeder
             FrontOfficeSeeder::class,
             ScratchCardSeeder::class,
             IDCardSeeder::class,
+            ParitySeeder::class,
         ]);
     }
 }

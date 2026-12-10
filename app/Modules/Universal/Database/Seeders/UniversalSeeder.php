@@ -151,11 +151,12 @@ class UniversalSeeder extends Seeder
                     ['Primary 4', 'primary'],
                     ['JSS1', 'secondary'],
                 ] as [$className, $classType]) {
-                    SchoolClass::query()->forSchool($school->id)->create([
+                    SchoolClass::query()->forSchool($school->id)->firstOrCreate([
                         'school_id' => $school->id,
-                        'academic_year_id' => $year->id,
                         'name' => $className,
                         'arm' => 'A',
+                    ], [
+                        'academic_year_id' => $year->id,
                         'class_type' => $classType,
                         'capacity' => 25,
                         'status' => 'active',
