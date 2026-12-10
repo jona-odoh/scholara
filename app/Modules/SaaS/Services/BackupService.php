@@ -3,6 +3,7 @@
 namespace App\Modules\SaaS\Services;
 
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Symfony\Component\Process\Process;
 
 class BackupService
@@ -91,5 +92,33 @@ class BackupService
         }
 
         return true;
+    }
+
+    /**
+     * Upload a local backup file to an offsite filesystem disk (e.g. s3 / R2 / Google Drive via Flysystem).
+     * Configure BACKUP_OFFSITE_DISK=s3 in .env to enable automatic cloud mirroring from `php artisan backup:run`.
+     * For Google Drive mirroring via rclone, see DEPLOY.md Section 5.
+     */
+    public function uploadToOffsiteDisk(string $localBackupPath, ?string $disk = null): ?string
+    {
+        $targetDisk = $disk ?? (string) env('BACKUP_OFFSITE_DISK', '');
+        if ($targetDisk === '' || ! File::isFile($localBackupPath)) {
+            return null;
+        }
+
+        $remoteKey = 'scholara-backups/'.now()->format('Y/m/d').'/'.basename($localBackupPath);
+        $stream = fopen($localBackupPath, 'r');
+
+        if ($stream === false) {
+            return null;
+        }
+
+        try {
+            Storage::disk($targetDisk)->put($remoteKey, $stream);
+        } finally {
+            fclose($stream);
+        }
+
+        return $remoteKey;
     }
 }

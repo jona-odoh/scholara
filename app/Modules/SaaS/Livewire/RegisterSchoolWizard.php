@@ -41,6 +41,16 @@ class RegisterSchoolWizard extends Component
 
     public function mount(): void
     {
+        $requestedPlan = request()->query('plan');
+        if (is_string($requestedPlan) && $requestedPlan !== '') {
+            $matched = SaaSPlan::query()->where('is_active', true)->where('slug', $requestedPlan)->value('id');
+            if ($matched !== null) {
+                $this->plan_id = (int) $matched;
+
+                return;
+            }
+        }
+
         $this->plan_id = SaaSPlan::query()->where('is_active', true)->orderBy('sort_order')->value('id');
     }
 
