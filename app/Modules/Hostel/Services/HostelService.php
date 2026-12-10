@@ -163,4 +163,19 @@ class HostelService
             return $allocation->refresh();
         });
     }
+
+    /**
+     * Return real-time available bed count across all non-maintenance rooms in a hostel.
+     */
+    public function getAvailableBeds(int $hostelId): int
+    {
+        $hostel = Hostel::query()->withoutSchoolScope()->findOrFail($hostelId);
+        $rooms = HostelRoom::query()
+            ->forSchool((int) $hostel->school_id)
+            ->where('hostel_id', $hostelId)
+            ->where('status', '!=', 'maintenance')
+            ->get();
+
+        return (int) $rooms->sum(fn (HostelRoom $r): int => max(0, $r->capacity - $r->occupants_count));
+    }
 }

@@ -488,6 +488,31 @@ class CommunicationService implements CommunicationInterface
     }
 
     /**
+     * Send bulk personalized messages replacing [name], [due_amount], and [class] merge tags per recipient.
+     *
+     * @param  list<array{user: User, due_amount?: string, class?: string}>  $recipients
+     */
+    public function sendBulkWithMergeTags(int $schoolId, array $recipients, string $template, string $subject = 'School Notice'): int
+    {
+        $sent = 0;
+
+        foreach ($recipients as $entry) {
+            /** @var User $user */
+            $user = $entry['user'];
+            $rendered = str_replace(
+                ['[name]', '[due_amount]', '[class]'],
+                [$user->name, $entry['due_amount'] ?? '₦0.00', $entry['class'] ?? ''],
+                $template,
+            );
+
+            $this->sendEmail($user, $subject, $rendered);
+            $sent++;
+        }
+
+        return $sent;
+    }
+
+    /**
      * @param  array<int, int>|string  $audience
      * @return Collection<int, User>
      */

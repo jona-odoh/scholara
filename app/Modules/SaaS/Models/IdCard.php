@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
     'user_id',
     'card_no',
     'qr_data',
+    'emergency_contact',
     'template',
     'issued_at',
     'expires_at',

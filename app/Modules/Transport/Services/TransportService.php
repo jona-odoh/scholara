@@ -141,6 +141,14 @@ class TransportService
     }
 
     /**
+     * Alias for subscribeStudent() matching Part 1 passenger allocation terminology.
+     */
+    public function assignPassenger(int $studentId, int $routeId, string $pickupPoint, int $termId): TransportSubscription
+    {
+        return $this->subscribeStudent($studentId, $routeId, $pickupPoint, $termId, createInvoice: true);
+    }
+
+    /**
      * @return Collection<int, TransportSubscription>
      */
     public function getStudentsOnRoute(int $routeId, ?int $termId = null): Collection

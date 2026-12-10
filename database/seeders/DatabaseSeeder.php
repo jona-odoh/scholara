@@ -9,6 +9,7 @@ use App\Modules\Attendance\Database\Seeders\AttendanceSeeder;
 use App\Modules\Communication\Database\Seeders\CommunicationSeeder;
 use App\Modules\Core\Database\Seeders\BranchSeeder;
 use App\Modules\Core\Database\Seeders\CoreSeeder;
+use App\Modules\Core\Database\Seeders\RolesSeeder;
 use App\Modules\ELearning\Database\Seeders\ELearningSeeder;
 use App\Modules\Exams\Database\Seeders\ExamsSeeder;
 use App\Modules\Finance\Database\Seeders\FinanceSeeder;
@@ -33,6 +34,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             CoreSeeder::class,
+            RolesSeeder::class,
             AcademicsSeeder::class,
             AdmissionSeeder::class,
             AttendanceSeeder::class,

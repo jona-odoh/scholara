@@ -5,6 +5,7 @@ namespace App\Modules\Core\Filament\Resources;
 use App\Modules\Core\Filament\Resources\SchoolResource\Pages;
 use App\Modules\Core\Models\School;
 use BackedEnum;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
@@ -151,6 +152,15 @@ class SchoolResource extends Resource
                     ->label('Active Status'),
             ])
             ->recordActions([
+                Action::make('exportData')
+                    ->label('Export School Data')
+                    ->icon(Heroicon::OutlinedArrowDownTray)
+                    ->color('info')
+                    ->action(function (School $record) {
+                        $zipPath = app(\App\Modules\SaaS\Services\SaaSExportService::class)->exportSchoolData((int) $record->getKey());
+
+                        return response()->download($zipPath);
+                    }),
                 EditAction::make(),
                 DeleteAction::make(),
             ])

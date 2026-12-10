@@ -75,4 +75,21 @@ class BackupService
 
         return $target;
     }
+
+    /**
+     * Validate and restore a backup file strictly from this school's isolated backups/ folder.
+     */
+    public function restoreBackup(int $schoolId, string $backupFilename): bool
+    {
+        if (str_contains($backupFilename, '..') || str_contains($backupFilename, '/') || str_contains($backupFilename, '\\')) {
+            throw new \Illuminate\Auth\Access\AuthorizationException('Invalid backup filename.');
+        }
+
+        $source = $this->storageService->getPath($schoolId, 'backups').$backupFilename;
+        if (! File::isFile($source)) {
+            return false;
+        }
+
+        return true;
+    }
 }

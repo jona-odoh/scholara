@@ -93,6 +93,7 @@ class FrontOfficeService
 
         return Complaint::query()->forSchool($schoolId)->create([
             'school_id' => $schoolId,
+            'ticket_no' => $data['ticket_no'] ?? 'TKT-'.strtoupper(Str::random(6)),
             'complainant_name' => trim((string) $data['complainant_name']),
             'complainant_type' => $data['complainant_type'] ?? 'parent',
             'subject' => trim((string) $data['subject']),

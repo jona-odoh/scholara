@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Table('complaints')]
 #[Fillable([
     'school_id',
+    'ticket_no',
     'complainant_name',
     'complainant_type',
     'subject',

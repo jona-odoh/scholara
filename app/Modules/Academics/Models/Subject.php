@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
     'code',
     'department',
     'is_core',
+    'subject_type',
     'description',
 ])]
 class Subject extends Model
